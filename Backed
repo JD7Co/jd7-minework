@@ -1,0 +1,16 @@
+from fastapi import FastAPI, Depends, HTTPException
+from jose import jwt
+
+app = FastAPI()
+
+SECRET = "env_secret"
+
+def verify(token: str):
+    try:
+        return jwt.decode(token, SECRET, algorithms=["HS256"])
+    except:
+        raise HTTPException(status_code=401)
+
+@app.get("/secure")
+def secure(user=Depends(verify)):
+    return {"status": "ok", "user": user}
