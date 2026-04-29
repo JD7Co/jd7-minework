@@ -1,0 +1,5 @@
+const res = await fetch("/api/secure", {
+  headers: {
+    Authorization: `Bearer ${token}`
+  }
+});
